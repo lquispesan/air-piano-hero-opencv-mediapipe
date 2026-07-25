@@ -3,7 +3,7 @@ import cv2
 from core.camera import Camera
 from core.mediapipe_detector import HandDetector
 from core.piano import Piano
-
+from core.audio import Audio
 
 # Inicializar cámara
 camera = Camera(1)
@@ -14,9 +14,14 @@ detector = HandDetector()
 # Inicializar el piano
 piano = Piano()
 
+# Inicializar el audio
+audio = Audio()
+
 frame = camera.read()
 piano.create_keys(frame)
 
+
+last_key = None
 
 while True:
 
@@ -40,10 +45,7 @@ while True:
         # Punto 8 = punta del dedo índice
         dedo_indice = hand[8]
 
-        print(
-            "Indice:",
-            dedo_indice
-        )
+        #print("Indice:",dedo_indice)
 
         x = dedo_indice[1]
         y = dedo_indice[2]
@@ -53,7 +55,25 @@ while True:
         pressed = piano.get_pressed_key(x, y)
 
         if pressed:
+
             pressed["active"] = True
+
+            if last_key != pressed["midi"]:
+
+                if last_key is not None:
+                    audio.note_off(last_key)
+
+                audio.note_on(pressed["midi"])
+
+                last_key = pressed["midi"]
+
+        else:
+
+            if last_key is not None:
+
+                audio.note_off(last_key)
+
+                last_key = None
 
 
         cv2.circle(
@@ -81,5 +101,6 @@ while True:
 
 
 # Liberar recursos
+audio.close()
 camera.release()
 cv2.destroyAllWindows()

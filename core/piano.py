@@ -6,13 +6,13 @@ class Piano:
     def __init__(self):
 
         self.notes = [
-            "C4",
-            "D4",
-            "E4",
-            "F4",
-            "G4",
-            "A4",
-            "B4"
+            ("C4", 60),
+            ("D4", 62),
+            ("E4", 64),
+            ("F4", 65),
+            ("G4", 67),
+            ("A4", 69),
+            ("B4", 71)
         ]
 
         self.keys = []
@@ -24,7 +24,7 @@ class Piano:
 
         h, w, _ = frame.shape
 
-        keyboard_width = int(w * 0.65)
+        keyboard_width = int(w * 0.5)
 
         start_x = (w - keyboard_width) // 2
 
@@ -34,15 +34,16 @@ class Piano:
 
         y = h - key_height - 20
 
-        bottom_margin = 80
+        bottom_margin = 40
 
-        for i, note in enumerate(self.notes):
+        for i, (note, midi) in enumerate(self.notes):
 
             x1 = start_x + i * key_width
             x2 = start_x + (i + 1) * key_width
 
             self.keys.append({
                 "note": note,
+                "midi": midi,
                 "x1": x1,
                 "y1": y,
                 "x2": x2,
