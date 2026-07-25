@@ -24,22 +24,29 @@ class Piano:
 
         h, w, _ = frame.shape
 
-        key_width = w // len(self.notes)
+        keyboard_width = int(w * 0.75)
+
+        start_x = (w - keyboard_width) // 2
+
+        key_width = keyboard_width // len(self.notes)
+
         key_height = 180
 
-        y = h - key_height
+        y = h - key_height - 20
+
+        bottom_margin = 80
 
         for i, note in enumerate(self.notes):
 
-            x1 = i * key_width
-            x2 = (i + 1) * key_width
+            x1 = start_x + i * key_width
+            x2 = start_x + (i + 1) * key_width
 
             self.keys.append({
                 "note": note,
                 "x1": x1,
                 "y1": y,
                 "x2": x2,
-                "y2": h
+                "y2": h - bottom_margin
             })
 
 
