@@ -5,14 +5,7 @@ class Piano:
 
     def __init__(self):
 
-        self.keys = []
-
-        self.create_keys()
-
-
-    def create_keys(self):
-
-        notas = [
+        self.notes = [
             "C4",
             "D4",
             "E4",
@@ -22,30 +15,37 @@ class Piano:
             "B4"
         ]
 
-        x = 100
-        y = 400
-
-        width = 100
-        height = 200
+        self.keys = []
 
 
-        for nota in notas:
+    def create_keys(self, frame):
 
-            key = {
-                "nota": nota,
-                "x1": x,
+        self.keys.clear()
+
+        h, w, _ = frame.shape
+
+        key_width = w // len(self.notes)
+        key_height = 180
+
+        y = h - key_height
+
+        for i, note in enumerate(self.notes):
+
+            x1 = i * key_width
+            x2 = (i + 1) * key_width
+
+            self.keys.append({
+                "note": note,
+                "x1": x1,
                 "y1": y,
-                "x2": x + width,
-                "y2": y + height
-            }
-
-            self.keys.append(key)
-
-            x += width
-
+                "x2": x2,
+                "y2": h
+            })
 
 
     def draw(self, frame):
+
+        self.create_keys(frame)
 
         for key in self.keys:
 
@@ -53,20 +53,17 @@ class Piano:
                 frame,
                 (key["x1"], key["y1"]),
                 (key["x2"], key["y2"]),
-                (255,255,255),
+                (255, 255, 255),
                 2
             )
 
             cv2.putText(
                 frame,
-                key["nota"],
-                (
-                    key["x1"] + 30,
-                    key["y2"] - 20
-                ),
+                key["note"],
+                (key["x1"] + 15, key["y2"] - 20),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                1,
-                (255,255,255),
+                0.8,
+                (255, 255, 255),
                 2
             )
 

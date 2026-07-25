@@ -57,7 +57,8 @@ while True:
             cv2.FILLED
         )
 
-
+    # Dibujar piano
+    frame = piano.draw(frame)
 
 
     # Mostrar imagen
