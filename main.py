@@ -21,7 +21,7 @@ frame = camera.read()
 piano.create_keys(frame)
 
 
-last_key = None
+last_keys = [None, None]
 
 while True:
 
@@ -40,7 +40,7 @@ while True:
     for key in piano.keys:
         key["active"] = False
 
-    for hand in hands:
+    for i, hand in enumerate(hands):
 
         # Punto 8 = punta del dedo índice
         dedo_indice = hand[8]
@@ -58,23 +58,29 @@ while True:
 
             pressed["active"] = True
 
-            if last_key != pressed["midi"]:
+            if last_keys[i] != pressed["midi"]:
 
-                if last_key is not None:
-                    audio.note_off(last_key)
+                if last_keys[i] is not None:
+                    audio.note_off(last_keys[i])
 
                 audio.note_on(pressed["midi"])
 
-                last_key = pressed["midi"]
+                print(
+                    "Mano:",
+                    i,
+                    pressed["note"],
+                    pressed["midi"]
+                )
+
+                last_keys[i] = pressed["midi"]
 
         else:
 
-            if last_key is not None:
+            if last_keys[i] is not None:
 
-                audio.note_off(last_key)
+                audio.note_off(last_keys[i])
 
-                last_key = None
-
+                last_keys[i] = None
 
         cv2.circle(
             frame,
