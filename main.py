@@ -2,6 +2,7 @@ import cv2
 
 from core.camera import Camera
 from core.mediapipe_detector import HandDetector
+from core.piano import Piano
 
 
 # Inicializar cámara
@@ -9,6 +10,9 @@ camera = Camera(1)
 
 # Inicializar detector de manos
 detector = HandDetector()
+
+# Inicializar el piano
+piano = Piano()
 
 
 while True:
