@@ -1,0 +1,57 @@
+import cv2
+
+from core.camera import Camera
+from core.mediapipe_detector import HandDetector
+
+
+# Inicializar cámara
+camera = Camera(1)
+
+# Inicializar detector de manos
+detector = HandDetector()
+
+
+while True:
+
+    # Capturar frame de la cámara
+    frame = camera.read()
+
+    if frame is None:
+        continue
+
+
+    # Detectar manos y dibujar puntos
+    frame = detector.find_hands(frame)
+
+
+    # Obtener puntos de la mano detectada
+    landmarks = detector.get_landmarks(frame)
+
+
+    # Si existe una mano detectada
+    if landmarks:
+
+        # Punto 8 = punta del dedo índice
+        dedo_indice = landmarks[8]
+
+        print(
+            "Indice:",
+            dedo_indice
+        )
+
+
+    # Mostrar imagen
+    cv2.imshow(
+        "Air Piano",
+        frame
+    )
+
+
+    # Salir con tecla Q
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+
+# Liberar recursos
+camera.release()
+cv2.destroyAllWindows()
