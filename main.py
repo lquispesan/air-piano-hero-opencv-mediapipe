@@ -38,6 +38,19 @@ while True:
             "Indice:",
             dedo_indice
         )
+        x = dedo_indice[1]
+        y = dedo_indice[2]
+
+
+        cv2.circle(
+            frame,
+            (x, y),
+            15,
+            (0, 255, 0),
+            cv2.FILLED
+        )
+
+
 
 
     # Mostrar imagen
