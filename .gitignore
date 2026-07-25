@@ -1,0 +1,34 @@
+# Entorno virtual
+venv/
+env/
+.venv/
+
+# Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Configuración de IDE
+.vscode/
+.idea/
+
+# Archivos del sistema
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+
+# Archivos temporales
+*.tmp
+*.temp
+
+# Datos generados
+data/*.json
+
+# Archivos grandes de audio (opcional)
+assets/audio/*.wav
+assets/audio/**/*.wav
+
+# Archivos MIDI si son descargados
+# assets/songs/*.mid

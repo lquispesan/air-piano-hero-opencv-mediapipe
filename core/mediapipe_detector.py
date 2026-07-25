@@ -48,25 +48,25 @@ class HandDetector:
         return img
 
 
-def get_landmarks(self, img):
+    def get_landmarks(self, img):
 
-    handsList = []
+        handsList = []
 
-    if self.results and self.results.multi_hand_landmarks:
+        if self.results and self.results.multi_hand_landmarks:
 
-        h, w, c = img.shape
+            h, w, c = img.shape
 
-        for hand in self.results.multi_hand_landmarks:
+            for hand in self.results.multi_hand_landmarks:
 
-            lmList = []
+                lmList = []
 
-            for id, lm in enumerate(hand.landmark):
+                for id, lm in enumerate(hand.landmark):
 
-                cx = int(lm.x * w)
-                cy = int(lm.y * h)
+                    cx = int(lm.x * w)
+                    cy = int(lm.y * h)
 
-                lmList.append([id, cx, cy])
+                    lmList.append([id, cx, cy])
 
-            handsList.append(lmList)
+                handsList.append(lmList)
 
-    return handsList
+        return handsList
