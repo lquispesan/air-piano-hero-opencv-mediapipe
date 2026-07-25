@@ -14,6 +14,9 @@ detector = HandDetector()
 # Inicializar el piano
 piano = Piano()
 
+frame = camera.read()
+piano.create_keys(frame)
+
 
 while True:
 
@@ -28,12 +31,9 @@ while True:
     frame = detector.find_hands(frame)
 
 
-    # Obtener puntos de la mano detectada
-    landmarks = detector.get_landmarks(frame)
-
-
     hands = detector.get_landmarks(frame)
-
+    for key in piano.keys:
+        key["active"] = False
 
     for hand in hands:
 
@@ -47,6 +47,13 @@ while True:
 
         x = dedo_indice[1]
         y = dedo_indice[2]
+
+
+
+        pressed = piano.get_pressed_key(x, y)
+
+        if pressed:
+            pressed["active"] = True
 
 
         cv2.circle(

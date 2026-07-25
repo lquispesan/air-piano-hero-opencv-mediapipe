@@ -24,7 +24,7 @@ class Piano:
 
         h, w, _ = frame.shape
 
-        keyboard_width = int(w * 0.75)
+        keyboard_width = int(w * 0.65)
 
         start_x = (w - keyboard_width) // 2
 
@@ -46,21 +46,26 @@ class Piano:
                 "x1": x1,
                 "y1": y,
                 "x2": x2,
-                "y2": h - bottom_margin
+                "y2": h - bottom_margin,
+                "active":False
             })
 
 
     def draw(self, frame):
 
-        self.create_keys(frame)
+        if not self.keys:
+
+            self.create_keys(frame)
 
         for key in self.keys:
 
+
+            color = (0, 255, 0) if key["active"] else (255, 255, 255)
             cv2.rectangle(
                 frame,
                 (key["x1"], key["y1"]),
                 (key["x2"], key["y2"]),
-                (255, 255, 255),
+                color,
                 2
             )
 
@@ -75,3 +80,15 @@ class Piano:
             )
 
         return frame
+
+    def get_pressed_key(self, x, y):
+
+        for key in self.keys:
+
+            if (
+                key["x1"] <= x <= key["x2"] and
+                key["y1"] <= y <= key["y2"]
+            ):
+                return key
+
+        return None
