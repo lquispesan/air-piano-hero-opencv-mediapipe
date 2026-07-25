@@ -28,16 +28,19 @@ while True:
     landmarks = detector.get_landmarks(frame)
 
 
-    # Si existe una mano detectada
-    if landmarks:
+    hands = detector.get_landmarks(frame)
+
+
+    for hand in hands:
 
         # Punto 8 = punta del dedo índice
-        dedo_indice = landmarks[8]
+        dedo_indice = hand[8]
 
         print(
             "Indice:",
             dedo_indice
         )
+
         x = dedo_indice[1]
         y = dedo_indice[2]
 
