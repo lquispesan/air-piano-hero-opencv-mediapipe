@@ -1,43 +1,58 @@
-import random
+#import random
 
 from core.note import Note
 
 
 class Game:
 
-    def __init__(self):
+    def __init__(self, song_notes):
 
         self.notes = []
 
-        self.spawn_timer = 0
+        self.song_notes = song_notes
 
-        self.spawn_interval = 60
+        self.current_note = 0
 
-    def spawn_note(self, piano):
+        self.song_time = 0
 
-        key = random.choice(piano.keys)
+        self.spawn_delay = 2
 
-        width = key["x2"] - key["x1"] - 10
+    def spawn_note(self, piano, midi):
 
-        note = Note(
-            x=key["x1"] + 5,
-            y=0,
-            width=width,
-            height=30,
-            midi=key["midi"]
-        )
+        for key in piano.keys:
 
-        self.notes.append(note)
+            if key["midi"] == midi:
+
+                width = key["x2"] - key["x1"] - 10
+
+                note = Note(
+                    x=key["x1"] + 5,
+                    y=0,
+                    width=width,
+                    height=30,
+                    midi=midi
+                )
+
+                self.notes.append(note)
+
+                break
 
     def update(self, piano, frame):
 
-        self.spawn_timer += 1
+        self.song_time += 1 / 60
 
-        if self.spawn_timer >= self.spawn_interval:
 
-            self.spawn_note(piano)
+        while (
+            self.current_note < len(self.song_notes)
+            and self.song_notes[self.current_note]["start"] <= self.song_time
+        ):
 
-            self.spawn_timer = 0
+            self.spawn_note(
+                piano,
+                self.song_notes[self.current_note]["midi"]
+            )
+
+            self.current_note += 1
 
         for note in self.notes:
 
