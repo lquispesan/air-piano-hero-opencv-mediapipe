@@ -4,6 +4,7 @@ from core.camera import Camera
 from core.mediapipe_detector import HandDetector
 from core.piano import Piano
 from core.audio import Audio
+from core.game import Game
 
 # Inicializar cámara
 camera = Camera(1)
@@ -16,6 +17,9 @@ piano = Piano()
 
 # Inicializar el audio
 audio = Audio()
+
+# Inicializar game
+game = Game()
 
 frame = camera.read()
 piano.create_keys(frame)
@@ -34,6 +38,8 @@ while True:
 
     # Detectar manos y dibujar puntos
     frame = detector.find_hands(frame)
+
+    game.update(piano)
 
 
     hands = detector.get_landmarks(frame)
@@ -94,6 +100,7 @@ while True:
     # Dibujar piano
     frame = piano.draw(frame)
 
+    frame = game.draw(frame)
 
     # Mostrar imagen
     cv2.imshow(
