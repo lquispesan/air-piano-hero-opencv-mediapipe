@@ -1,5 +1,5 @@
 #import random
-
+import time
 from core.note import Note
 
 
@@ -13,7 +13,7 @@ class Game:
 
         self.current_note = 0
 
-        self.song_time = 0
+        self.start_time = time.time()
 
         self.spawn_delay = 2
 
@@ -39,8 +39,7 @@ class Game:
 
     def update(self, piano, frame):
 
-        self.song_time += 1 / 60
-
+        self.song_time = time.time() - self.start_time
 
         while (
             self.current_note < len(self.song_notes)
