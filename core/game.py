@@ -56,3 +56,18 @@ class Game:
             note.draw(frame)
 
         return frame
+
+    def check_hit(self, midi):
+
+        for note in self.notes:
+
+            if (
+                note.midi == midi and
+                note.active
+            ):
+
+                note.active = False
+
+                return True
+
+        return False

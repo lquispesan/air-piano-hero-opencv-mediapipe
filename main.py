@@ -71,6 +71,11 @@ while True:
                     audio.note_off(last_keys[i])
 
                 audio.note_on(pressed["midi"])
+                if game.check_hit(pressed["midi"]):
+                    print("HIT")
+                else:
+                    print("MISS")
+
 
                 print(
                     "Mano:",
