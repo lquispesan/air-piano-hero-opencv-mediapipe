@@ -21,7 +21,7 @@ frame = camera.read()
 piano.create_keys(frame)
 
 
-last_keys = [None, None]
+last_keys = {}
 
 while True:
 
@@ -58,9 +58,10 @@ while True:
 
             pressed["active"] = True
 
-            if last_keys[i] != pressed["midi"]:
+            
+            if last_keys.get(i) != pressed["midi"]:
 
-                if last_keys[i] is not None:
+                if last_keys.get(i) is not None:
                     audio.note_off(last_keys[i])
 
                 audio.note_on(pressed["midi"])
@@ -76,9 +77,9 @@ while True:
 
         else:
 
-            if last_keys[i] is not None:
+            if last_keys.get(i) is not None:
 
-                audio.note_off(last_keys[i])
+                audio.note_off(last_keys.get(i))
 
                 last_keys[i] = None
 
