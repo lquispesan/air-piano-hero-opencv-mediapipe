@@ -4,6 +4,7 @@ from core.camera import Camera
 from core.mediapipe_detector import HandDetector
 from core.piano import Piano
 from core.audio import Audio
+from core.midi_reader import MidiReader
 from core.game import Game
 
 # Inicializar cámara
@@ -18,8 +19,15 @@ piano = Piano()
 # Inicializar el audio
 audio = Audio()
 
+midi = MidiReader(
+    "assets/songs/mario_bros_main_theme.mid"
+)
+
+song_notes = midi.load()
+
+
 # Inicializar game
-game = Game()
+game = Game(song_notes)
 
 frame = camera.read()
 piano.create_keys(frame)
