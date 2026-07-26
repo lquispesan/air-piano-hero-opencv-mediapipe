@@ -17,6 +17,8 @@ class Game:
 
         self.spawn_delay = 2
 
+        self.speed_multiplier = 1
+
     def spawn_note(self, piano, midi):
 
         for key in piano.keys:
@@ -30,7 +32,8 @@ class Game:
                     y=0,
                     width=width,
                     height=30,
-                    midi=midi
+                    midi=midi,
+                    speed_multiplier=self.speed_multiplier
                 )
 
                 self.notes.append(note)

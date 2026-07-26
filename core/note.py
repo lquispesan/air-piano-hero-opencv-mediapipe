@@ -10,7 +10,8 @@ class Note:
         width,
         height,
         midi,
-        color=(0, 255, 255)
+        color=(0, 255, 255),
+        speed_multiplier=1
     ):
 
         self.x = x
@@ -21,7 +22,7 @@ class Note:
 
         self.midi = midi
 
-        self.speed = 5
+        self.speed = 5 * speed_multiplier
 
         self.color = color
 
@@ -37,10 +38,10 @@ class Note:
 
         cv2.rectangle(
             frame,
-            (self.x, self.y),
+            (int(self.x), int(self.y)),
             (
-                self.x + self.width,
-                self.y + self.height
+                int(self.x + self.width),
+                int(self.y + self.height)
             ),
             self.color,
             cv2.FILLED
