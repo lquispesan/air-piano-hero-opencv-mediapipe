@@ -29,7 +29,7 @@ class Game:
 
         self.notes.append(note)
 
-    def update(self, piano):
+    def update(self, piano, frame):
 
         self.spawn_timer += 1
 
@@ -46,7 +46,7 @@ class Game:
         self.notes = [
             note
             for note in self.notes
-            if note.active
+            if note.active and not note.is_out(frame)
         ]
 
     def draw(self, frame):
@@ -57,17 +57,27 @@ class Game:
 
         return frame
 
-    def check_hit(self, midi):
+    def check_hit(self, midi, piano):
 
         for note in self.notes:
 
-            if (
-                note.midi == midi and
-                note.active
-            ):
+            if not note.active:
+                continue
 
-                note.active = False
+            if note.midi != midi:
+                continue
 
-                return True
+            for key in piano.keys:
+
+                if key["midi"] != midi:
+                    continue
+
+                note_bottom = note.y + note.height
+
+                if key["y1"] - 20 <= note_bottom <= key["y2"]:
+
+                    note.active = False
+
+                    return True
 
         return False
