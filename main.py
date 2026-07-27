@@ -1,5 +1,7 @@
 import cv2
 
+
+
 from core.camera import Camera
 from core.mediapipe_detector import HandDetector
 from core.piano import Piano
@@ -131,6 +133,20 @@ while True:
         perspective
     )
 
+    cv2.putText(
+        frame,
+        "ESC: Menu",
+        (
+            frame.shape[1] - 150,
+            30
+        ),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.5,
+        (140, 140, 140),
+        1,
+        cv2.LINE_AA
+    )
+
     # Mostrar imagen
     cv2.imshow(
         "Air Piano",
@@ -139,11 +155,13 @@ while True:
 
 
     # Salir con tecla Q
-    if cv2.waitKey(1) & 0xFF == ord("q"):
-        break
+    key = cv2.waitKey(1) & 0xFF
 
+    if key == 27:   # ESC
+        break
 
 # Liberar recursos
 audio.close()
 camera.release()
 cv2.destroyAllWindows()
+

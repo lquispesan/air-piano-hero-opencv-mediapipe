@@ -1,5 +1,6 @@
 import cv2
 
+
 from core.camera import Camera
 from core.piano import Piano
 from core.midi_reader import MidiReader
@@ -88,19 +89,25 @@ while True:
             note.y + note.height
         )
 
-        # zona de golpeo
-        if note_bottom >= 400 and not note.hit:
-
-            audio.note_on(note.midi)
-            note.hit = True
-
-
+        if not note.hit:
 
             for key in piano.keys:
 
                 if key["midi"] == note.midi:
 
-                    key["active"] = True
+                    hit_y = key["y1"]
+
+                    if note_bottom >= hit_y:
+
+                        audio.note_on(note.midi)
+
+                        note.hit = True
+
+                        # desaparecer inmediatamente
+                        note.active = False
+
+
+                        key["active"] = True
 
 
                     break
@@ -116,14 +123,28 @@ while True:
         frame,
         perspective
     )
-
+    cv2.putText(
+        frame,
+        "ESC: Menu",
+        (
+            frame.shape[1] - 150,
+            30
+        ),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.5,
+        (140, 140, 140),
+        1,
+        cv2.LINE_AA
+)
     cv2.imshow(
         "Air Piano DEMO",
         frame
     )
 
 
-    if cv2.waitKey(1) & 0xFF == ord("q"):
+    key = cv2.waitKey(1) & 0xFF
+
+    if key == 27:   # ESC
         break
 
 
@@ -134,7 +155,6 @@ for midi in playing_notes:
 
 
 audio.close()
-
 camera.release()
-
 cv2.destroyAllWindows()
+
