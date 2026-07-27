@@ -10,7 +10,7 @@ from core.midi_reader import MidiReader
 from core.game import Game
 from core.perspective import Perspective
 from core.score import Score
-
+from core.results import show_results
 
 # Inicializar cámara
 camera = Camera(1)
@@ -193,10 +193,11 @@ while True:
     key = cv2.waitKey(1) & 0xFF
 
     if key == 27:   # ESC
+
         break
 
 # Liberar recursos
 audio.close()
 camera.release()
 cv2.destroyAllWindows()
-
+show_results(score)
