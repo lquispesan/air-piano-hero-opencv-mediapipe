@@ -33,29 +33,15 @@ def revisar_proceso():
 
 
         try:
-
-            with open("last_score.txt","r") as f:
-
-                puntos = int(f.read())
-
-
-            global highscore
-
-
-            if puntos > highscore:
-
-                highscore = puntos
-
+            with open("highscore.txt", "r") as f:
+                highscore = int(f.read())
 
             record.config(
                 text=f"🏆 Récord máximo: {highscore}"
             )
 
-
         except:
             pass
-
-
 
         ventana.deiconify()
 

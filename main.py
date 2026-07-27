@@ -196,6 +196,17 @@ while True:
 
         break
 
+
+    try:
+        with open("highscore.txt", "r") as f:
+            highscore = int(f.read())
+    except:
+        highscore = 0
+
+    if score.points > highscore:
+        with open("highscore.txt", "w") as f:
+            f.write(str(score.points))
+
 # Liberar recursos
 audio.close()
 camera.release()
