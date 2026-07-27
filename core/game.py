@@ -43,9 +43,11 @@ class Game:
                     x=key["x1"] + 5,
                     y=0,
                     width=width,
-                    height=30,
+                    height=20,
                     midi=midi,
-                    speed_multiplier=self.speed_multiplier
+                    speed_multiplier=self.speed_multiplier,
+                    color_index=midi - piano.min_midi,
+                    total_keys=len(piano.keys)
                 )
 
                 self.notes.append(note)

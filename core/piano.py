@@ -57,6 +57,37 @@ class Piano:
             })
 
 
+    def get_key_color(self, index, active=False):
+
+        import colorsys
+
+        total = len(self.keys)
+
+        hue = 0 + (
+            index * (340 / max(total - 1, 1))
+        )
+
+
+        if active:
+            saturation = 1.0
+            value = 1.0
+        else:
+            saturation = 0
+            value = 1.0
+
+
+        r, g, b = colorsys.hsv_to_rgb(
+            hue / 360,
+            saturation,
+            value
+        )
+
+        return (
+            int(b * 255),
+            int(g * 255),
+            int(r * 255)
+        )
+
     def draw(
         self,
         frame,
@@ -64,66 +95,174 @@ class Piano:
     ):
 
         if not self.keys:
-
             self.create_keys(frame)
 
-        for key in self.keys:
+
+        overlay = frame.copy()
 
 
-            color = (0, 255, 0) if key["active"] else (255, 255, 255)
+        for index, key in enumerate(self.keys):
+
+
+            # ============================
+            # COLORES
+            # ============================
+
+            if key["active"]:
+
+                # color según posición de tecla
+                color = self.get_key_color(
+                    index,
+                    True
+                )
+
+                fill_color = color
+
+
+            else:
+
+                # tecla normal blanca
+                color = (
+                    0,
+                    0,
+                    0
+                )
+
+                fill_color = (
+                    255,
+                    255,
+                    255
+                )
+
+
+
+            width = key["x2"] - key["x1"]
+            height = key["y2"] - key["y1"]
+
+
+
+            # ============================
+            # SIN PERSPECTIVA
+            # ============================
+
             if perspective is None:
+
+
+                cv2.rectangle(
+                    overlay,
+                    (
+                        key["x1"],
+                        key["y1"]
+                    ),
+                    (
+                        key["x2"],
+                        key["y2"]
+                    ),
+                    fill_color,
+                    cv2.FILLED
+                )
+
 
                 cv2.rectangle(
                     frame,
-                    (key["x1"], key["y1"]),
-                    (key["x2"], key["y2"]),
+                    (
+                        key["x1"],
+                        key["y1"]
+                    ),
+                    (
+                        key["x2"],
+                        key["y2"]
+                    ),
                     color,
                     2
                 )
 
+
+                text_x = key["x1"] + 15
+                text_y = key["y2"] - 20
+
+
+
+            # ============================
+            # CON PERSPECTIVA
+            # ============================
+
             else:
+
 
                 pts = perspective.project_rect(
                     key["x1"],
                     key["y1"],
-                    key["x2"] - key["x1"],
-                    key["y2"] - key["y1"]
+                    width,
+                    height
                 )
+
+
+                cv2.fillPoly(
+                    overlay,
+                    [
+                        pts
+                    ],
+                    fill_color
+                )
+
 
                 cv2.polylines(
                     frame,
-                    [pts],
+                    [
+                        pts
+                    ],
                     True,
                     color,
                     2
                 )
 
-            if perspective is None:
 
-                text_x = key["x1"] + 15
-                text_y = key["y2"] - 20
+                text_x = int(
+                    (pts[2][0] + pts[3][0]) / 2
+                ) - 10
 
-            else:
 
-                pts = perspective.project_rect(
-                    key["x1"],
-                    key["y1"],
-                    key["x2"] - key["x1"],
-                    key["y2"] - key["y1"]
+                text_y = int(
+                    (pts[2][1] + pts[3][1]) / 2
                 )
 
-                text_x = int((pts[2][0] + pts[3][0]) / 2) - 12
-                text_y = int((pts[2][1] + pts[3][1]) / 2) - 10
+
+
+            # ============================
+            # TEXTO
+            # ============================
 
             cv2.putText(
                 frame,
                 key["note"],
-                (text_x, text_y),
+                (
+                    text_x,
+                    text_y
+                ),
                 cv2.FONT_HERSHEY_SIMPLEX,
                 0.55,
-                (255,255,255),
+                (
+                    0,
+                    0,
+                    0
+                ),
                 2
             )
+
+
+        # ============================
+        # TRANSPARENCIA TECLADO
+        # ============================
+
+        frame[:] = cv2.addWeighted(
+            overlay,
+            0.35,
+            frame,
+            0.65,
+            0
+        )
+
 
         return frame
 

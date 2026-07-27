@@ -1,4 +1,5 @@
 import cv2
+import colorsys
 
 
 class Note:
@@ -10,8 +11,9 @@ class Note:
         width,
         height,
         midi,
-        color=(0, 255, 255),
-        speed_multiplier=1
+        speed_multiplier=1,
+        color_index=0,
+        total_keys=12
     ):
 
         self.x = x
@@ -27,14 +29,49 @@ class Note:
 
         self.speed = 5 * speed_multiplier
 
-        self.color = color
+        # color dinámico según la tecla
+        self.color = self.get_note_color(
+            color_index,
+            total_keys
+        )
 
-        self.active = True
+
+    def get_note_color(
+        self,
+        index,
+        total
+    ):
+
+        # HSV:
+        # 120° verde
+        # 240° azul
+        # 360° rojo
+
+        hue = 0 + (
+            index * (340 / max(total - 1, 1))
+        )
+
+
+        r, g, b = colorsys.hsv_to_rgb(
+            hue / 360,
+            1,
+            1
+        )
+
+
+        # OpenCV usa BGR
+        return (
+            int(b * 255),
+            int(g * 255),
+            int(r * 255)
+        )
+
 
 
     def update(self):
 
         self.y += self.speed
+
 
 
     def draw(
@@ -43,11 +80,16 @@ class Note:
         perspective=None
     ):
 
+
         if perspective is None:
+
 
             cv2.rectangle(
                 frame,
-                (int(self.x), int(self.y)),
+                (
+                    int(self.x),
+                    int(self.y)
+                ),
                 (
                     int(self.x + self.width),
                     int(self.y + self.height)
@@ -56,7 +98,10 @@ class Note:
                 cv2.FILLED
             )
 
+
             return frame
+
+
 
         pts = perspective.project_rect(
             self.x,
@@ -65,17 +110,28 @@ class Note:
             self.height
         )
 
+
         cv2.fillPoly(
             frame,
-            [pts],
+            [
+                pts
+            ],
             self.color
         )
 
+
         return frame
 
-    def is_colliding(self, key):
+
+
+
+    def is_colliding(
+        self,
+        key
+    ):
 
         note_bottom = self.y + self.height
+
 
         return (
             self.x >= key["x1"] and
@@ -84,8 +140,13 @@ class Note:
         )
 
 
-    def is_out(self, frame):
 
-        h, _, = frame.shape[:2]
+
+    def is_out(
+        self,
+        frame
+    ):
+
+        h = frame.shape[0]
 
         return self.y > h
