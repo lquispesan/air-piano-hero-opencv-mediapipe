@@ -5,7 +5,13 @@ from core.note import Note
 
 class Game:
 
-    def __init__(self, song_notes):
+    def __init__(
+        self,
+        song_notes,
+        speed_multiplier=1,
+        spawn_offset=0,
+        hit_cooldown=0
+    ):
 
         self.notes = []
 
@@ -17,7 +23,13 @@ class Game:
 
         self.spawn_delay = 2
 
-        self.speed_multiplier = 1
+        self.speed_multiplier = speed_multiplier
+
+        self.spawn_offset = spawn_offset
+
+        self.hit_cooldown = hit_cooldown
+
+        self.last_hit = {}
 
     def spawn_note(self, piano, midi):
 
@@ -46,7 +58,7 @@ class Game:
 
         while (
             self.current_note < len(self.song_notes)
-            and self.song_notes[self.current_note]["start"] <= self.song_time
+            and self.song_notes[self.current_note]["start"] <= self.song_time + self.spawn_offset
         ):
 
             self.spawn_note(
@@ -76,6 +88,9 @@ class Game:
 
     def check_hit(self, midi, piano):
 
+        closest_note = None
+        closest_distance = 9999
+
         for note in self.notes:
 
             if not note.active:
@@ -91,10 +106,21 @@ class Game:
 
                 note_bottom = note.y + note.height
 
-                if key["y1"] - 20 <= note_bottom <= key["y2"]:
+                distancia = abs(note_bottom - key["y1"])
 
-                    note.active = False
+                if (
+                    key["y1"] - 40 <= note_bottom <= key["y2"]
+                    and distancia < closest_distance
+                ):
+                    closest_note = note
+                    closest_distance = distancia
 
-                    return True
+
+        if closest_note:
+
+            closest_note.active = False
+
+            return True
+
 
         return False

@@ -3,17 +3,22 @@ import cv2
 
 class Piano:
 
-    def __init__(self):
+    def __init__(self,
+        min_midi=60,
+        max_midi=71
+    ):
+        self.min_midi = min_midi
+        self.max_midi = max_midi
+        self.notes = []
 
-        self.notes = [
-            ("C4", 60),
-            ("D4", 62),
-            ("E4", 64),
-            ("F4", 65),
-            ("G4", 67),
-            ("A4", 69),
-            ("B4", 71)
-        ]
+        for midi in range(
+            self.min_midi,
+            self.max_midi + 1
+        ):
+            self.notes.append(
+                (str(midi), midi)
+            )
+
 
         self.keys = []
 

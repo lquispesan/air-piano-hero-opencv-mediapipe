@@ -3,9 +3,17 @@ import pretty_midi
 
 class MidiReader:
 
-    def __init__(self, path):
+    def __init__(
+        self,
+        path,
+        min_midi=60,
+        max_midi=71
+    ):
 
         self.path = path
+
+        self.min_midi = min_midi
+        self.max_midi = max_midi
 
         self.notes = []
 
@@ -22,11 +30,11 @@ class MidiReader:
 
                 pitch = note.pitch
 
-                # mover notas fuera del rango C4-B4
-                while pitch < 60:
+                
+                while pitch < self.min_midi:
                     pitch += 12
 
-                while pitch > 71:
+                while pitch > self.max_midi:
                     pitch -= 12
 
 
@@ -45,5 +53,27 @@ class MidiReader:
             key=lambda x: x["start"]
         )
 
+        """
+        filtered = []
+
+        last_time = -1
+
+        for note in self.notes:
+
+            if note["start"] != last_time:
+                filtered.append(note)
+                last_time = note["start"]
+
+        self.notes = filtered
+        
+        simple = []
+
+        for i, note in enumerate(self.notes):
+
+            if i % 2 == 0:
+                simple.append(note)
+
+        self.notes = simple
+        """
 
         return self.notes

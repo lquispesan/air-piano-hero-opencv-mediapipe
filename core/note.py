@@ -17,6 +17,9 @@ class Note:
         self.x = x
         self.y = y
 
+        self.active = True
+        self.hit = False
+
         self.width = width
         self.height = height
 
