@@ -3,6 +3,8 @@ import tkinter as tk
 
 def show_results(score):
 
+    save_highscore(score.points)
+
     ventana = tk.Tk()
 
     ventana.title(
@@ -75,3 +77,17 @@ Precisión: {score.get_accuracy():.2f}%
 
 
     ventana.mainloop()
+def save_highscore(points):
+
+    try:
+        with open("highscore.txt", "r") as f:
+            highscore = int(f.read())
+
+    except:
+        highscore = 0
+
+
+    if points > highscore:
+
+        with open("highscore.txt", "w") as f:
+            f.write(str(points))

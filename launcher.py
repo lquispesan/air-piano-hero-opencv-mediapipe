@@ -5,12 +5,19 @@ import os
 
 
 proceso_actual = None
-
+highscore = 0
 
 BASE_DIR = os.path.dirname(
     os.path.abspath(__file__)
 )
+def get_highscore():
 
+    try:
+        with open("highscore.txt", "r") as f:
+            return int(f.read())
+
+    except:
+        return 0
 
 
 def revisar_proceso():
@@ -23,6 +30,32 @@ def revisar_proceso():
 
 
     if proceso_actual.poll() is not None:
+
+
+        try:
+
+            with open("last_score.txt","r") as f:
+
+                puntos = int(f.read())
+
+
+            global highscore
+
+
+            if puntos > highscore:
+
+                highscore = puntos
+
+
+            record.config(
+                text=f"🏆 Récord máximo: {highscore}"
+            )
+
+
+        except:
+            pass
+
+
 
         ventana.deiconify()
 
@@ -63,7 +96,23 @@ def ejecutar_demo():
         revisar_proceso
     )
 
+def cargar_highscore():
 
+    global highscore
+
+    try:
+        with open("highscore.txt", "r") as f:
+            highscore = int(f.read())
+
+    except:
+        highscore = 0
+
+
+
+def guardar_highscore():
+
+    with open("highscore.txt", "w") as f:
+        f.write(str(highscore))
 
 
 
@@ -122,6 +171,8 @@ def ejecutar_free_play():
 
 def cerrar():
 
+    guardar_highscore()
+
     ventana.destroy()
 
 
@@ -129,6 +180,8 @@ def cerrar():
 
 
 ventana = tk.Tk()
+
+cargar_highscore()
 
 
 ventana.title(
@@ -163,6 +216,23 @@ titulo = tk.Label(
 
 titulo.pack(
     pady=25
+)
+
+record = tk.Label(
+    ventana,
+    text=f"🏆 Récord máximo: {highscore}",
+    font=(
+        "Arial",
+        12
+    )
+)
+
+record.pack(
+    pady=5
+)
+
+record.pack(
+    pady=5
 )
 
 
