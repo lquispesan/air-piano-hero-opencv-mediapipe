@@ -22,7 +22,6 @@ def revisar_proceso():
         return
 
 
-    # si terminó el programa
     if proceso_actual.poll() is not None:
 
         ventana.deiconify()
@@ -94,6 +93,33 @@ def ejecutar_main():
 
 
 
+def ejecutar_free_play():
+
+    global proceso_actual
+
+
+    ventana.withdraw()
+
+
+    proceso_actual = subprocess.Popen(
+        [
+            sys.executable,
+            "-m",
+            "tests.test_free_play"
+        ],
+        cwd=BASE_DIR
+    )
+
+
+    ventana.after(
+        500,
+        revisar_proceso
+    )
+
+
+
+
+
 def cerrar():
 
     ventana.destroy()
@@ -111,7 +137,7 @@ ventana.title(
 
 
 ventana.geometry(
-    "400x300"
+    "400x360"
 )
 
 
@@ -119,6 +145,8 @@ ventana.resizable(
     False,
     False
 )
+
+
 
 
 
@@ -134,7 +162,7 @@ titulo = tk.Label(
 
 
 titulo.pack(
-    pady=30
+    pady=25
 )
 
 
@@ -151,7 +179,7 @@ btn_demo = tk.Button(
 
 
 btn_demo.pack(
-    pady=10
+    pady=8
 )
 
 
@@ -160,7 +188,7 @@ btn_demo.pack(
 
 btn_main = tk.Button(
     ventana,
-    text="▶ Ejecutar Air Piano",
+    text="🎹 Ejecutar Air Piano",
     width=25,
     height=2,
     command=ejecutar_main
@@ -168,7 +196,24 @@ btn_main = tk.Button(
 
 
 btn_main.pack(
-    pady=10
+    pady=8
+)
+
+
+
+
+
+btn_free = tk.Button(
+    ventana,
+    text="🎼 Modo Libre",
+    width=25,
+    height=2,
+    command=ejecutar_free_play
+)
+
+
+btn_free.pack(
+    pady=8
 )
 
 
@@ -185,7 +230,7 @@ btn_exit = tk.Button(
 
 
 btn_exit.pack(
-    pady=10
+    pady=8
 )
 
 
