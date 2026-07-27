@@ -6,7 +6,7 @@ from core.piano import Piano
 from core.audio import Audio
 from core.midi_reader import MidiReader
 from core.game import Game
-
+from core.perspective import Perspective
 # Inicializar cámara
 camera = Camera(1)
 
@@ -30,6 +30,12 @@ song_notes = midi.load()
 game = Game(song_notes)
 
 frame = camera.read()
+
+perspective = Perspective(
+    frame.shape[1],
+    frame.shape[0]
+)
+
 piano.create_keys(frame)
 
 
@@ -113,10 +119,17 @@ while True:
             cv2.FILLED
         )
 
-    # Dibujar piano
-    frame = piano.draw(frame)
+    # Dibujar piano con perspectiva
+    frame = piano.draw(
+        frame,
+        perspective
+    )
 
-    frame = game.draw(frame)
+    # Dibujar notas con perspectiva
+    frame = game.draw(
+        frame,
+        perspective
+    )
 
     # Mostrar imagen
     cv2.imshow(
