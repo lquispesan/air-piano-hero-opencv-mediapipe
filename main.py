@@ -9,6 +9,9 @@ from core.audio import Audio
 from core.midi_reader import MidiReader
 from core.game import Game
 from core.perspective import Perspective
+from core.score import Score
+
+
 # Inicializar cámara
 camera = Camera(1)
 
@@ -20,6 +23,9 @@ piano = Piano()
 
 # Inicializar el audio
 audio = Audio()
+
+# Inicializar el Score
+score = Score()
 
 midi = MidiReader(
     "assets/songs/mario_bros_main_theme.mid"
@@ -91,8 +97,16 @@ while True:
                     pressed["midi"],
                     piano
                 ):
+
+                    score.hit()
+
                     print("HIT")
+
+
                 else:
+
+                    score.miss()
+
                     print("MISS")
 
 
@@ -146,6 +160,27 @@ while True:
         1,
         cv2.LINE_AA
     )
+    cv2.putText(
+        frame,
+        f"Score: {score.points}",
+        (20,40),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.8,
+        (255,255,255),
+        2
+    )
+
+
+    cv2.putText(
+        frame,
+        f"Combo: {score.combo}",
+        (20,75),
+        cv2.FONT_HERSHEY_SIMPLEX,
+        0.7,
+        (255,255,255),
+        2
+    )
+
 
     # Mostrar imagen
     cv2.imshow(
