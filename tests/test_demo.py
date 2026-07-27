@@ -16,6 +16,14 @@ audio = Audio()
 
 frame = camera.read()
 
+from core.perspective import Perspective
+
+perspective = Perspective(
+    frame.shape[1],
+    frame.shape[0]
+)
+
+
 piano.create_keys(frame)
 
 
@@ -99,10 +107,15 @@ while True:
 
 
 
-    frame = piano.draw(frame)
+    frame = piano.draw(
+        frame,
+        perspective
+    )
 
-    frame = game.draw(frame)
-
+    frame = game.draw(
+        frame,
+        perspective
+    )
 
     cv2.imshow(
         "Air Piano DEMO",

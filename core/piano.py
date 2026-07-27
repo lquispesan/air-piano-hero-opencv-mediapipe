@@ -57,7 +57,11 @@ class Piano:
             })
 
 
-    def draw(self, frame):
+    def draw(
+        self,
+        frame,
+        perspective=None
+    ):
 
         if not self.keys:
 
@@ -67,21 +71,57 @@ class Piano:
 
 
             color = (0, 255, 0) if key["active"] else (255, 255, 255)
-            cv2.rectangle(
-                frame,
-                (key["x1"], key["y1"]),
-                (key["x2"], key["y2"]),
-                color,
-                2
-            )
+            if perspective is None:
+
+                cv2.rectangle(
+                    frame,
+                    (key["x1"], key["y1"]),
+                    (key["x2"], key["y2"]),
+                    color,
+                    2
+                )
+
+            else:
+
+                pts = perspective.project_rect(
+                    key["x1"],
+                    key["y1"],
+                    key["x2"] - key["x1"],
+                    key["y2"] - key["y1"]
+                )
+
+                cv2.polylines(
+                    frame,
+                    [pts],
+                    True,
+                    color,
+                    2
+                )
+
+            if perspective is None:
+
+                text_x = key["x1"] + 15
+                text_y = key["y2"] - 20
+
+            else:
+
+                pts = perspective.project_rect(
+                    key["x1"],
+                    key["y1"],
+                    key["x2"] - key["x1"],
+                    key["y2"] - key["y1"]
+                )
+
+                text_x = int((pts[2][0] + pts[3][0]) / 2) - 12
+                text_y = int((pts[2][1] + pts[3][1]) / 2) - 10
 
             cv2.putText(
                 frame,
                 key["note"],
-                (key["x1"] + 15, key["y2"] - 20),
+                (text_x, text_y),
                 cv2.FONT_HERSHEY_SIMPLEX,
-                0.8,
-                (255, 255, 255),
+                0.55,
+                (255,255,255),
                 2
             )
 

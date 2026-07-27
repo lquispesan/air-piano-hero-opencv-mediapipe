@@ -37,21 +37,41 @@ class Note:
         self.y += self.speed
 
 
-    def draw(self, frame):
+    def draw(
+        self,
+        frame,
+        perspective=None
+    ):
 
-        cv2.rectangle(
+        if perspective is None:
+
+            cv2.rectangle(
+                frame,
+                (int(self.x), int(self.y)),
+                (
+                    int(self.x + self.width),
+                    int(self.y + self.height)
+                ),
+                self.color,
+                cv2.FILLED
+            )
+
+            return frame
+
+        pts = perspective.project_rect(
+            self.x,
+            self.y,
+            self.width,
+            self.height
+        )
+
+        cv2.fillPoly(
             frame,
-            (int(self.x), int(self.y)),
-            (
-                int(self.x + self.width),
-                int(self.y + self.height)
-            ),
-            self.color,
-            cv2.FILLED
+            [pts],
+            self.color
         )
 
         return frame
-
 
     def is_colliding(self, key):
 

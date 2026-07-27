@@ -78,11 +78,18 @@ class Game:
             if note.active and not note.is_out(frame)
         ]
 
-    def draw(self, frame):
+    def draw(
+        self,
+        frame,
+        perspective=None
+    ):
 
         for note in self.notes:
 
-            note.draw(frame)
+            note.draw(
+                frame,
+                perspective
+            )
 
         return frame
 
