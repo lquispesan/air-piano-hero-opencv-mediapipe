@@ -13,7 +13,7 @@ from core.score import Score
 from core.results import show_results
 
 # Inicializar cámara
-camera = Camera(1)
+camera = Camera()
 
 # Inicializar detector de manos
 detector = HandDetector()

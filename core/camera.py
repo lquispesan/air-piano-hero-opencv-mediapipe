@@ -3,10 +3,40 @@ import cv2
 
 class Camera:
 
-    def __init__(self, index=0):
+    def __init__(self, index=None):
 
-        self.cap = cv2.VideoCapture(index)
+        if index is not None:
 
+            self.cap = cv2.VideoCapture(index)
+
+            return
+
+
+        self.cap = None
+
+
+        for i in range(5):
+
+            cap = cv2.VideoCapture(i)
+
+            if cap.isOpened():
+
+                ok, _ = cap.read()
+
+                if ok:
+
+                    self.cap = cap
+
+                    print(f"Usando cámara {i}")
+
+                    break
+
+                cap.release()
+
+
+        if self.cap is None:
+
+            raise Exception("No se encontró ninguna cámara.")
 
     def read(self):
 

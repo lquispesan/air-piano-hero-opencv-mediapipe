@@ -8,7 +8,7 @@ from core.perspective import Perspective
 
 
 # Cámara
-camera = Camera(1)
+camera = Camera()
 
 
 # Detector de manos

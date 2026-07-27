@@ -8,7 +8,7 @@ from core.game import Game
 from core.audio import Audio
 
 
-camera = Camera(1)
+camera = Camera()
 
 piano = Piano()
 
